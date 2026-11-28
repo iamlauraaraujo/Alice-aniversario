@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alice.exe — 14 anos!</title>
+  <style>
+    :root {
+      --azul-claro: #dff3ff;
+      --azul-bebe: #b9e5ff;
+      --azul: #63b8f2;
+      --azul-royal: #285bc2;
+      --azul-escuro: #173b7b;
+      --branco: #fbfdff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--azul-escuro);
+      font-family: Tahoma, Verdana, sans-serif;
+      background:
+        radial-gradient(#fff 1.2px, transparent 1.2px),
+        linear-gradient(135deg, #e5f6ff, #a9d9ff);
+      background-size: 18px 18px, cover;
+    }
+    a { color: var(--azul-royal); }
+    .pagina { max-width: 1000px; margin: 26px auto; padding: 0 14px; }
+    .janela {
+      overflow: hidden;
+      background: var(--branco);
+      border: 2px solid white;
+      border-radius: 9px;
+      box-shadow: 5px 6px 0 #4a82c4, 0 0 0 2px #3979c5;
+    }
+    .barra-titulo {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 12px; color: white; font-size: 13px; font-weight: bold;
+      background: linear-gradient(90deg, #1648a6, #62b8f4);
+    }
+    .botoes-janela { color: #174a9d; background: #e7f5ff; border: 1px solid white; border-radius: 3px; padding: 2px 7px; }
+    .capa {
+      position: relative; text-align: center; padding: 34px 16px 27px;
+      background: linear-gradient(#eaf9ff, #b9e5ff);
+      border-bottom: 2px dashed #69a9e6;
+    }
+    .enfeite { color: #438bd3; font-size: 24px; letter-spacing: 7px; }
+    .etiqueta {
+      display: inline-block; padding: 5px 10px; background: white;
+      border: 1px solid #83b9e9; border-radius: 4px;
+      font-size: 10px; letter-spacing: 1.5px;
+    }
+    h1 {
+      margin: 17px 0 8px; color: var(--azul-royal);
+      font: bold clamp(42px, 9vw, 76px)/1 Georgia, serif;
+      text-shadow: 3px 3px white, 5px 5px #8fcfff;
+    }
+    .subtitulo { color: #3978bd; font-size: 13px; letter-spacing: 2px; }
+    .botao-entrar {
+      display: inline-block; margin-top: 20px; padding: 12px 24px;
+      color: white; text-decoration: none; font-weight: bold;
+      background: linear-gradient(#67c3ff, #2675d4);
+      border: 2px solid white; outline: 1px solid #3979c5;
+      border-radius: 5px; box-shadow: 3px 4px #2457a8;
+    }
+    .botao-entrar:hover { transform: translateY(-2px); }
+    .faixa {
+      overflow: hidden; padding: 9px; white-space: nowrap;
+      color: #2864b2; font-size: 12px;
+      background: #e5f5ff; border-bottom: 1px solid #9bc9ed;
+    }
+    .conteudo-principal {
+      display: grid; grid-template-columns: 220px minmax(0, 1fr);
+      gap: 17px; padding: 18px;
+    }
+    .painel-lateral {
+      padding: 13px; background: #edf8ff;
+      border: 1px solid #8bbbe6; box-shadow: inset 1px 1px white;
+    }
+    .painel-lateral h3 {
+      margin: 0 0 10px; padding-bottom: 7px;
+      color: #2457a8; font-size: 14px; border-bottom: 1px dotted #83b5e3;
+    }
+    .menu a {
+      display: block; padding: 8px 5px; text-decoration: none;
+      font-size: 13px; border-bottom: 1px dotted #9fc6e8;
+    }
+    .menu a:hover { background: #d4edff; }
+    .contador {
+      margin-top: 13px; padding: 11px; text-align: center;
+      background: white; border: 1px dashed #69a7df; font-size: 12px;
+    }
+    .contador strong {
+      display: block; color: var(--azul-royal);
+      font: bold 30px Georgia, serif;
+    }
+    .miolo { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .secao {
+      scroll-margin-top: 15px; padding: 17px;
+      background: white; border: 1px solid #9bc7e9;
+      box-shadow: 3px 3px #d2eaff;
+    }
+    .secao h2 { margin: 0 0 12px; color: #2457b6; font: 25px Georgia, serif; }
+    .secao p { font-size: 14px; line-height: 1.7; }
+    .destaque { font-size: 15px !important; }
+    .etiquetas { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .etiquetas span {
+      padding: 5px 8px; color: #2457a8; background: #dff2ff;
+      border: 1px solid #9bc9ed; border-radius: 3px; font-size: 11px;
+    }
+    .galeria { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .foto {
+      padding: 8px; text-align: center; background: #eaf6ff;
+      border: 1px solid #8bbbe6; box-shadow: 2px 3px #c5e2fa;
+      transform: rotate(-1deg);
+    }
+    .foto:nth-child(2) { transform: rotate(1.5deg); }
+    .foto:nth-child(3) { transform: rotate(-.5deg); }
+    .foto img {
+      display: block; width: 100%; aspect-ratio: 1 / 1;
+      object-fit: cover; background: linear-gradient(135deg, #d7efff, #a9d7ff);
+      border: 1px solid white;
+    }
+    .legenda { display: block; margin: 8px 0 2px; font: 12px Georgia, serif; }
+    .lembrete {
+      padding: 18px; background: #f2f9ff;
+      border: 1px dashed #6fa9dd;
+      font: 15px/1.85 Georgia, serif;
+    }
+    .lembrete p { font: 15px/1.85 Georgia, serif; }
+    .memoria {
+      min-height: 75px; padding: 10px; background: #f2f9ff;
+      border: 1px dashed #9bc7e9;
+    }
+    .botao-secreto {
+      display: block; margin: 12px auto 0; padding: 10px 18px;
+      color: white; background: #2457c5; border: 2px solid #9edaff;
+      border-radius: 4px; font-weight: bold; cursor: pointer;
+    }
+    #mensagem-secreta {
+      display: none; margin-top: 12px; padding: 14px; text-align: center;
+      background: #e3f4ff; border: 1px dashed #5e9ed8;
+      font: 17px/1.7 Georgia, serif;
+    }
+    .rodape {
+      padding: 17px; text-align: center; color: #4779ad;
+      background: #e7f6ff; border-top: 2px dashed #8abce7; font-size: 11px;
+    }
+    @media (max-width: 680px) {
+      .conteudo-principal { grid-template-columns: 1fr; }
+      .galeria { grid-template-columns: repeat(2, 1fr); }
+      .capa { padding-top: 27px; }
+    }
+    @media (max-width: 390px) { .galeria { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="pagina">
+  <div class="janela">
+    <div class="barra-titulo">
+      <span>✦ Página pessoal da Alice — Internet Explorer</span>
+      <span class="botoes-janela">_　□　×</span>
+    </div>
+
+    <header class="capa">
+      <div class="enfeite">✧ ⋆｡˚ ☁︎ ˚｡⋆ ✧</div>
+      <span class="etiqueta">UM SITE FEITO ESPECIALMENTE PARA VOCÊ</span>
+      <h1>ALICINHA</h1>
+      <div class="subtitulo">NÍVEL 14 DESBLOQUEADO · FELIZ ANIVERSÁRIO!</div>
+      <a class="botao-entrar" href="#inicio">▶ ENTRAR NO MUNDO DA ALICE</a>
+    </header>
+
+    <div class="faixa">
+      ★ FELIZ ANIVERSÁRIO, ALICE! ★ 14 ANOS DE PERSONALIDADE, HISTÓRIAS E UM POUQUINHO DE CAOS ★ ESTE SITE FOI FEITO COM AMOR ★
+    </div>
+
+    <main class="conteudo-principal" id="inicio">
+      <aside>
+        <div class="painel-lateral">
+          <h3>♡ MENU PRINCIPAL</h3>
+          <nav class="menu">
+            <a href="#inicio">⌂ Página inicial</a>
+            <a href="#fotos">▧ Nossas fotos</a>
+            <a href="#memorias">✧ Nossas lembranças</a>
+            <a href="#carta">♡ Uma cartinha</a>
+            <a href="#surpresa">★ Surpresa secreta</a>
+          </nav>
+        </div>
+        <div class="contador">
+          <span>IDADE DA ANIVERSARIANTE</span>
+          <strong>14!</strong>
+          <span>anos de pura personalidade ✦</span>
+        </div>
+        <div class="painel-lateral" style="margin-top:13px; text-align:center">
+          <div style="font-size:26px">☁︎ ♡ ☁︎</div>
+          <b style="font-size:12px">MELHOR IRMÃ DO MUNDO</b>
+          <p style="font-size:11px; color:#527eac">Feito com 100% de amor e uma quantidade questionável de HTML.</p>
+        </div>
+      </aside>
+
+      <div class="miolo">
+        <section class="secao">
+          <h2>Bem-vinda ao mundo da Alice! ♡</h2>
+          <p class="destaque">
+            Hoje é dia de celebrar uma pessoa que deixa a vida mais divertida simplesmente sendo ela mesma.
+            Alice, este cantinho da internet foi criado especialmente para você. Explore tudo: tem fotos,
+            lembranças e uma mensagem feita com muito amor!
+          </p>
+          <div class="etiquetas">
+            <span>★ aniversariante</span><span>♡ ícone certificado</span>
+            <span>✦ nível 14</span><span>☁ protagonista</span>
+          </div>
+        </section>
+
+        <section class="secao" id="fotos">
+          <h2>Nosso pequeno álbum de fotos!</h2>
+          <p>Um museu das nossas melhores — e talvez mais vergonhosas — memórias.</p>
+          <div class="galeria">
+            <div class="foto">
+              <img src="anivalice/alice-01.jpg" alt="Foto especial da Alice"
+                   onerror="this.style.visibility='hidden'; this.alt='Adicione a foto fotos/alice-01.jpg';">
+              <span class="legenda">memória_001.jpg ♡</span>
+            </div>
+            <div class="foto">
+              <img src="anivalice/alice-02.jpg" alt="Uma lembrança especial"
+                   onerror="this.style.visibility='hidden'; this.alt='Adicione a foto fotos/alice-02.jpg';">
+              <span class="legenda">memória_002.jpg ✧</span>
+            </div>
+            <div class="foto">
+              <img src="anivalice/alice-03.jpg" alt="Mais um momento juntas"
+                   onerror="this.style.visibility='hidden'; this.alt='Adicione a foto fotos/alice-03.jpg';">
+              <span class="legenda">memória_003.jpg ☁</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="secao" id="memorias">
+          <h2>Coisas que a gente nunca vai esquecer ✧</h2>
+          <p>
+            As conversas aleatórias, as risadas por motivos que ninguém mais entenderia,
+            as pequenas aventuras e até as implicâncias de sempre. Tem coisas que só a gente
+            entende — e ainda bem que temos tantas histórias para contar.
+          </p>
+          <div class="memoria">
+            Nós duas em Lyon, morrendo de calor, andando pra cá e pra lá porém, muito felizes por estarmos juntas.
+            Em outro momento, fazendo receitas juntos, aqueles macarrões corenaos horrorosos.
+            Jogando Overcooked até não aguentar mais, como eu sinto falta disso!
+            Você chorando em ligação me contando como estava se sentindo aí na escola, que bom que você me contou, quero sempre ser essa pessoa presente na sua vida. 
+
+          </div>
+        </section>
+
+        <section class="secao" id="carta">
+          <h2>Uma cartinha para você ♡</h2>
+          <div class="lembrete">
+            <p>Minha Alice,</p>
+            <p>Feliz aniversário! 💙</p>
+            <p>
+              Quatorze anos! Parece que foi ontem que você era pequenininha, e agora está crescendo,
+              criando suas próprias histórias e ficando cada vez mais dona de si. (Não precisa crescer
+              tão rápido assim, tá? Ainda temos muitas coisas para aprontar.)
+            </p>
+            <p>
+              Quero que você saiba o quanto é especial para mim. Espero que nunca faltem motivos para
+              sorrir, sonhos para perseguir, pessoas que te façam bem e coragem para ser exatamente quem você é. E também quero
+              que saiba que você não precisa se apressar pra nada independente do que suas amigas fazem ou deixam de fazer, você
+              terá muito tempo para tudo ainda. Aproveita essa idade para sair, se divertir com seus amigos, curtir seus pais, as
+              nossas viagens (Londres vem aiiií), e passar tempo com sua irmã querida.
+            </p>
+            <p>
+              Mesmo quando a gente se irrita, discorda ou implica uma com a outra, você sempre vai ter
+              em mim alguém para torcer por você, te dar sermão, te apoiar e dividir a vida (inclusive os surtos e as fofocas).
+            </p>
+            <p>
+              Tenho muito orgulho de você e desejo que esse novo ciclo seja cheio de descobertas,
+              momentos incríveis e felicidade. Aproveita muito seus 14 anos. Você merece o mundo!
+            </p>
+            <p>Com todo o meu amor,</p>
+            <p><strong>Sua irmã ♡</strong></p>
+          </div>
+        </section>
+
+        <section class="secao" id="surpresa">
+          <h2>Você encontrou uma surpresa! ★</h2>
+          <p>Nem tudo que é especial aparece logo de cara. Tem uma última mensagem esperando por você...</p>
+          <button class="botao-secreto" onclick="document.getElementById('mensagem-secreta').style.display='block'; this.textContent='SURPRESA DESBLOQUEADA ♡'">
+            CLIQUE PARA DESCOBRIR
+          </button>
+          <div id="mensagem-secreta">
+            Plot twist: você é uma das minhas pessoas favoritas no mundo inteiro.
+            Feliz 14 anos, Alice! 💙<br>
+            PS: pode fechar esse site, mas não pode deixar de me amar. (São as regras.)
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      © 2026 ALICE.EXE · melhor visualizado com amor · feito especialmente para Alice ♡<br>
+      ✧ obrigada por visitar! volte sempre ✧
+    </footer>
+  </div>
+</div>
+</body>
+</html>
